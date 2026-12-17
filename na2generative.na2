@@ -1,5 +1,17 @@
 include libs/basiclib
 
+//Lin: I guess I could shuffle the array every time
+//and just pick the first package, if it hits zero it is removed 
+
+//Akerre: &fI would set the card values, shuffle up
+// the array and then only draw Array[0], You can then
+// Array.removeAtIndex|Array|0 and iirc it'll shift everything
+
+//--To shuffle an array a of n elements(indices 0..n - 1) :
+//	for i from 0 to n-2 do
+//		j = random index from i to n-1
+//		exchange a[i] and a[j]
+
 #true_start
  set location true_start
 // 15376 blocks max
@@ -63,46 +75,68 @@ quit
 // 471->B, 657->P, 60->T, 609->ERROR,BAD
  set location play_start
  set return_block 609
- set pick_ 0
- set _cardslist 0000000000
- setsplit _cardslist
- set _cardslist[0] 128
- set _cardslist[1] 32
- set _cardslist[2] 32
- set _cardslist[3] 32
- set _cardslist[4] 32
- set _cardslist[5] 32
- set _cardslist[6] 32
- set _cardslist[7] 32
- set _cardslist[8] 32
- set _cardslist[9] 32
+ set pickme 0
+// set pick 0000000000
+// setsplit pick
+ set pick[0] 0
+ set pick[1] 1
+ set pick[2] 2
+ set pick[3] 3
+ set pick[4] 4
+ set pick[5] 5
+ set pick[6] 6
+ set pick[7] 7
+ set pick[8] 8
+ set pick[9] 9
+ set pick.length 10
+// set cardslist 0000000000
+// setsplit cardslist
+ set cardslist[0] 128
+ set cardslist[1] 32
+ set cardslist[2] 32
+ set cardslist[3] 32
+ set cardslist[4] 32
+ set cardslist[5] 32
+ set cardslist[6] 32
+ set cardslist[7] 32
+ set cardslist[8] 32
+ set cardslist[9] 32
+ set cardslist.length 10
+ call #Array.randomlyShuffle|pick
  jump #playing_my_game
 quit
 
-#pick_a_card
- set pickit 0
- setrandrange pickit 1 10
- setsub pickit 1
- if _cardslist[{pickit}]|<=|0 jump #outta_cards
- if _cardslist[{pickit}]|>=|0 set pick_ {pickit}
+#pickmea_card
+ if cardslist[{pick[0]}]|<=|0 jump #outta_cards
+ call #Array.randomlyShuffle|pick
+ set pickme cardslist[{pick[0]}]
 // reduce
- setsub _cardslist[{pickit}] 1
+ setsub cardslist[pickme] 1
 // if you run out of cards BREAK&RESTART
- set _cardsadded 0
- setadd _cardsadded _cardslist[0]
- setadd _cardsadded _cardslist[1]
- setadd _cardsadded _cardslist[2]
- setadd _cardsadded _cardslist[3]
- setadd _cardsadded _cardslist[4]
- setadd _cardsadded _cardslist[5]
- setadd _cardsadded _cardslist[6]
- setadd _cardsadded _cardslist[7]
- setadd _cardsadded _cardslist[8]
- setadd _cardsadded _cardslist[9]
- if _cardsadded|<=|14 jump #outta_cards
+ set cardsadded 0
+ setadd cardsadded cardslist[0]
+ setadd cardsadded cardslist[1]
+ setadd cardsadded cardslist[2]
+ setadd cardsadded cardslist[3]
+ setadd cardsadded cardslist[4]
+ setadd cardsadded cardslist[5]
+ setadd cardsadded cardslist[6]
+ setadd cardsadded cardslist[7]
+ setadd cardsadded cardslist[8]
+ setadd cardsadded cardslist[9]
+ if cardsadded|<=|14 jump #shoes_over
 quit
 
 #outta_cards
+// msg Out of cards.
+ set location playing_my_game_outta_cards
+ msg {pick.length}
+ call #Array.removeAtIndex|pick|0
+ msg {pick.length}
+ jump #pickmea_card
+quit
+
+#shoes_over
 // msg Out of cards.
  setsub shoes 1
  if shoes|=|0 jump #END_SCRIPT
@@ -114,14 +148,14 @@ quit
  set playerside 0
  set bankerside 0
 //both sides get two cards
- call #pick_a_card
- setadd playerside pick_
- call #pick_a_card
- setadd bankerside pick_
- call #pick_a_card
- setadd playerside pick_
- call #pick_a_card
- setadd bankerside pick_
+ call #pickmea_card
+ setadd playerside pickme
+ call #pickmea_card
+ setadd bankerside pickme
+ call #pickmea_card
+ setadd playerside pickme
+ call #pickmea_card
+ setadd bankerside pickme
  setmod playerside 10
  setmod bankerside 10
  set location playing_my_game_2
@@ -146,73 +180,73 @@ quit
  if bankerside|=|3 jump #banker_is_three
 //both sides must hit
  set location playing_my_game_5
- call #pick_a_card
- setadd playerside pick_
+ call #pickmea_card
+ setadd playerside pickme
  setmod playerside 10
  jump #hit_the_banker
  
 quit
 
 //for all of these player cant be higher than 5 and must hit
-//special it stays if pick_ is 8
+//special it stays if pickme is 8
 #banker_is_three
- call #pick_a_card
- setadd playerside pick_
+ call #pickmea_card
+ setadd playerside pickme
  setmod playerside 10
- if pick_|=|8 jump #decide_the_hand
+ if pickme|=|8 jump #decide_the_hand
 //vv should not run if the if ^^ is true
  jump #hit_the_banker
  jump #decide_the_hand
 quit
 #banker_is_four
- call #pick_a_card
- setadd playerside pick_
+ call #pickmea_card
+ setadd playerside pickme
  setmod playerside 10
- if pick_|=|2 jump #hit_the_banker
- if pick_|=|3 jump #hit_the_banker
- if pick_|=|4 jump #hit_the_banker
- if pick_|=|5 jump #hit_the_banker
- if pick_|=|6 jump #hit_the_banker
- if pick_|=|7 jump #hit_the_banker
+ if pickme|=|2 jump #hit_the_banker
+ if pickme|=|3 jump #hit_the_banker
+ if pickme|=|4 jump #hit_the_banker
+ if pickme|=|5 jump #hit_the_banker
+ if pickme|=|6 jump #hit_the_banker
+ if pickme|=|7 jump #hit_the_banker
  jump #decide_the_hand
 quit
 #banker_is_five
- call #pick_a_card
- setadd playerside pick_
+ call #pickmea_card
+ setadd playerside pickme
  setmod playerside 10
- if pick_|=|4 jump #hit_the_banker
- if pick_|=|5 jump #hit_the_banker
- if pick_|=|6 jump #hit_the_banker
- if pick_|=|7 jump #hit_the_banker
+ if pickme|=|4 jump #hit_the_banker
+ if pickme|=|5 jump #hit_the_banker
+ if pickme|=|6 jump #hit_the_banker
+ if pickme|=|7 jump #hit_the_banker
  jump #decide_the_hand
 quit
 #banker_is_six
- call #pick_a_card
- setadd playerside pick_
+ call #pickmea_card
+ setadd playerside pickme
  setmod playerside 10
- if pick_|=|6 jump #hit_the_banker
- if pick_|=|7 jump #hit_the_banker
+ if pickme|=|6 jump #hit_the_banker
+ if pickme|=|7 jump #hit_the_banker
  jump #decide_the_hand
 quit
 
 #banker_is_seven
- call #pick_a_card
- setadd playerside pick_
+ call #pickmea_card
+ setadd playerside pickme
  setmod playerside 10
  jump #decide_the_hand
 quit
 
 #hit_the_banker
- call #pick_a_card
- setadd bankerside pick_
+ call #pickmea_card
+ setadd bankerside pickme
  setmod bankerside 10
  jump #decide_the_hand
 quit
 
 //check it
 #greater_than_five
- set pick_ 0
- if bankerside|<|6 call #pick_a_card
+ set pickme 0
+ if bankerside|<|6 call #pickmea_card
  setmod bankerside 10
  jump #decide_the_hand
 quit
@@ -268,7 +302,7 @@ quit
  setsub _modx 2
  setmod _modx 6
  if _modx|=|0 set _x {_base}
- if _modx|=|0 setadd _z 2
+ if _modx|=|0 setadd _z 1
  if _modx|=|0 call #if_x&z_then
  setsub iterations 1
  jump #playing_my_game
