@@ -149,13 +149,13 @@ quit
  set bankerside 0
 //both sides get two cards
  call #pickmea_card
- setadd playerside pickme
+ setadd playerside {pickme}
  call #pickmea_card
- setadd bankerside pickme
+ setadd bankerside {pickme}
  call #pickmea_card
- setadd playerside pickme
+ setadd playerside {pickme}
  call #pickmea_card
- setadd bankerside pickme
+ setadd bankerside {pickme}
  setmod playerside 10
  setmod bankerside 10
  set location playing_my_game_2
@@ -181,7 +181,7 @@ quit
 //both sides must hit
  set location playing_my_game_5
  call #pickmea_card
- setadd playerside pickme
+ setadd playerside {pickme}
  setmod playerside 10
  jump #hit_the_banker
  
@@ -191,54 +191,54 @@ quit
 //special it stays if pickme is 8
 #banker_is_three
  call #pickmea_card
- setadd playerside pickme
+ setadd playerside {pickme}
  setmod playerside 10
- if pickme|=|8 jump #decide_the_hand
+ if {pickme}|=|8 jump #decide_the_hand
 //vv should not run if the if ^^ is true
  jump #hit_the_banker
  jump #decide_the_hand
 quit
 #banker_is_four
  call #pickmea_card
- setadd playerside pickme
+ setadd playerside {pickme}
  setmod playerside 10
- if pickme|=|2 jump #hit_the_banker
- if pickme|=|3 jump #hit_the_banker
- if pickme|=|4 jump #hit_the_banker
- if pickme|=|5 jump #hit_the_banker
- if pickme|=|6 jump #hit_the_banker
- if pickme|=|7 jump #hit_the_banker
+ if {pickme}|=|2 jump #hit_the_banker
+ if {pickme}|=|3 jump #hit_the_banker
+ if {pickme}|=|4 jump #hit_the_banker
+ if {pickme}|=|5 jump #hit_the_banker
+ if {pickme}|=|6 jump #hit_the_banker
+ if {pickme}|=|7 jump #hit_the_banker
  jump #decide_the_hand
 quit
 #banker_is_five
  call #pickmea_card
- setadd playerside pickme
+ setadd playerside {pickme}
  setmod playerside 10
- if pickme|=|4 jump #hit_the_banker
- if pickme|=|5 jump #hit_the_banker
- if pickme|=|6 jump #hit_the_banker
- if pickme|=|7 jump #hit_the_banker
+ if {pickme}|=|4 jump #hit_the_banker
+ if {pickme}|=|5 jump #hit_the_banker
+ if {pickme}|=|6 jump #hit_the_banker
+ if {pickme}|=|7 jump #hit_the_banker
  jump #decide_the_hand
 quit
 #banker_is_six
  call #pickmea_card
- setadd playerside pickme
+ setadd playerside {pickme}
  setmod playerside 10
- if pickme|=|6 jump #hit_the_banker
- if pickme|=|7 jump #hit_the_banker
+ if {pickme}|=|6 jump #hit_the_banker
+ if {pickme}|=|7 jump #hit_the_banker
  jump #decide_the_hand
 quit
 
 #banker_is_seven
  call #pickmea_card
- setadd playerside pickme
+ setadd playerside {pickme}
  setmod playerside 10
  jump #decide_the_hand
 quit
 
 #hit_the_banker
  call #pickmea_card
- setadd bankerside pickme
+ setadd bankerside {pickme}
  setmod bankerside 10
  jump #decide_the_hand
 quit
